@@ -14,19 +14,27 @@ Given a mono `.wav` file containing overlapping speech (e.g. multiple people tal
 
 ## 📁 Files
 
-| File                  | Description                                                          |
-| --------------------- | -------------------------------------------------------------------- |
-| `test_audio_zero.wav` | Original test input, 3 voices saying “zero”.                         |
-| `separated/`          | Folder with two separated `.wav` files.                              |
-| `separatedSum.wav`    | L+R sum of separated files, phase-inverted. Useful for null testing. |
+| File                  | Description                                                        |
+| --------------------- | ------------------------------------------------------------------ |
+| `test_audio_zero.wav` | Original test input — 3 voices saying “zero”.                      |
+| `separated/`          | Folder containing two separated `.wav` files (individual sources). |
+| `separatedSum.wav`    | Sum of the separated files. Used for manual null testing.          |
 
 ---
 
 ## 🔍 Null Test Behavior
 
-To verify the quality of separation, a **null test** has been precomputed:
+To evaluate the quality of source separation, a **null test** can be performed manually:
 
-- `separatedSum.wav` is the **sum of the separated stems** (from the `separated/` folder), phase-aligned to cancel against the original.
-- When you play `test_audio_zero.wav` and the separated stems **together**, you hear **almost nothing**, only the phase diff case by the separation
-- This means the separated stems, when summed, reconstruct the original input nearly perfectly — minus subtle phase/spectral artifacts.
-- Any audible residue indicates minor imperfections introduced by the separation algorithm.
+1. Load both `test_audio_zero.wav` and `separatedSum.wav` into a DAW or audio editor.
+2. **Invert the phase** of either file.
+3. Play both files **simultaneously**.
+
+If the separation is accurate:
+
+- The two signals will nearly cancel out.
+- ✅ You should hear **almost nothing**, aside from small phase or spectral artifacts.
+
+Any audible residue indicates minor imperfections introduced by the separation model.
+
+> This null test provides a simple way to verify that the separated stems reconstruct the original mix with high fidelity.
